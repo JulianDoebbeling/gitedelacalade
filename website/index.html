@@ -143,17 +143,23 @@ section>.wrap{width:100%}
 .trips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .trips span{border:1px solid var(--sage);color:var(--sage-deep);border-radius:999px;padding:6px 14px;font-size:.9rem;background:#F4F6EF}
 
-/* reviews */
+/* reviews (static, from Gîtes de France) */
 .reviews{background:var(--sage);color:#fff}
 .reviews h2{color:#fff}
-.score{display:flex;align-items:center;gap:14px;margin-top:10px}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
 .stars{letter-spacing:4px;color:#F3E3A2;font-size:1.2rem}
-.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:34px}
-.rv{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:26px;display:flex;flex-direction:column;gap:14px}
-.rv blockquote{margin:0;font-size:1.04rem}
-.rv blockquote::before{content:"“";font-family:var(--display);font-size:2.6rem;line-height:0;vertical-align:-.45em;margin-right:4px;opacity:.6}
-.rv cite{font-style:normal;font-family:var(--hand);font-size:1.4rem}
-@media (max-width:720px){.rgrid{grid-template-columns:1fr}}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}
+.rv{margin:0;background:#FBF9F3;color:#2C3128;border-radius:4px;padding:24px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 30px -20px rgba(0,0,0,.5);transform:rotate(-1.2deg);transition:transform .25s ease}
+.rv:nth-child(even){transform:rotate(1deg)}
+.rv:hover{transform:rotate(0) translateY(-3px)}
+.rv .stars{font-size:.95rem;letter-spacing:3px;color:#C9A227}
+.rv blockquote{margin:0;font-size:1rem;flex:1}
+.rv blockquote::before{content:"“";font-family:var(--display);font-size:2.6rem;line-height:0;vertical-align:-.45em;margin-right:4px;color:var(--sage);opacity:.7}
+.rv cite{font-style:normal;font-family:var(--hand);font-size:1.4rem;color:var(--lavender)}
+.rev-more{margin-top:30px;text-align:center}
+@media (max-width:1080px){.rgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.rgrid{grid-template-columns:1fr}.rv,.rv:nth-child(even){transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{transition:none}}
 
 /* practical */
 .prac{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
@@ -186,21 +192,6 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:.85rem;colo
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}.pc,.btn{transition:none}}
-/* ===== Google reviews (Trustindex) in the site's green ===== */
-.google-rev{margin-top:32px;display:flex;flex-direction:column;gap:18px}
-.google-rev h3{color:#fff;letter-spacing:.14em}
-.ti-holder{min-height:120px}
-.ti-holder .ti-widget{--ti-sage:#76836B;font-family:var(--body)!important}
-.ti-holder .ti-widget .ti-review-item>.ti-inner,
-.ti-holder .ti-widget .ti-review-item .ti-inner{background:#FBF9F3!important;border:0!important;border-radius:4px!important;box-shadow:0 16px 30px -20px rgba(0,0,0,.45)!important}
-.ti-holder .ti-widget .ti-name,.ti-holder .ti-widget .ti-review-content,.ti-holder .ti-widget .ti-review-text-container{color:#2C3128!important;font-family:var(--body)!important}
-.ti-holder .ti-widget .ti-name{font-weight:600!important}
-.ti-holder .ti-widget .ti-date{color:#76836B!important}
-.ti-holder .ti-widget .ti-read-more span,.ti-holder .ti-widget .ti-read-more-active{color:#6F619F!important}
-.ti-holder .ti-widget .ti-rating-text,.ti-holder .ti-widget .ti-rating-text *,.ti-holder .ti-widget .ti-footer,.ti-holder .ti-widget .ti-footer *{color:#fff!important}
-.ti-holder .ti-widget .ti-controls .ti-next,.ti-holder .ti-widget .ti-controls .ti-prev{background-color:#46523D!important;border-color:#46523D!important;border-radius:50%!important}
-.ti-holder .ti-widget .ti-controls .ti-next:before,.ti-holder .ti-widget .ti-controls .ti-prev:before,.ti-holder .ti-widget .ti-controls .ti-next:after,.ti-holder .ti-widget .ti-controls .ti-prev:after{background-color:#fff!important;border-color:#fff!important}
-.ti-holder .ti-widget .ti-review-item .ti-stars .ti-star{filter:none}
 /* surroundings map */
 .surround{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center;margin-top:36px}
 .mapfig{margin:0;min-width:0}
@@ -581,9 +572,14 @@ section{padding-block:var(--pad)}
   <section class="reviews" id="gaeste">
     <div class="wrap">
       <h2 data-i18n="rev_h">Was unsere Gäste sagen</h2>
-      <div class="google-rev">
-        <div class="ti-holder"><script defer async src="https://cdn.trustindex.io/loader.js?7ac3e6385295722ca72646f4ba5"></script></div>
+      <div class="score"><span class="stars" aria-label="5/5">★★★★★</span><span data-i18n="rev_score">5/5 aus 4 Bewertungen auf Gîtes de France</span></div>
+      <div class="rgrid">
+        <figure class="rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote data-i18n="rv1">Ein wundervoller Aufenthalt in einer traumhaften Oase der Ruhe, geschmackvoll eingerichtet und gepflegt. Wir haben uns vom ersten Moment an wie zu Hause gefühlt.</blockquote><cite>Walid · 09/2026</cite></figure>
+        <figure class="rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote data-i18n="rv2">Sibylle war eine fantastische Gastgeberin, freundlich und hilfsbereit. Das Gîte ist sauber, entspricht ganz der Beschreibung und ist ein wahres Juwel.</blockquote><cite>David · 09/2026</cite></figure>
+        <figure class="rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote data-i18n="rv3">Liebevoll eingerichtet und hervorragend ausgestattet, es fehlt an nichts. Der Blick vom Pool über die Weinberge bis zum Meer: ein Anblick, den wir jeden Tag aufs Neue genossen haben.</blockquote><cite>Regina &amp; Hartmut · 06/2026</cite></figure>
+        <figure class="rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote data-i18n="rv4">Ein Ort zum Entspannen und zum Wiederkommen. Der Garten mit Pool fühlte sich wie eine Erweiterung des Hauses an. Der Abschied fiel uns schwer.</blockquote><cite>Sape · 04/2026</cite></figure>
       </div>
+      <p class="rev-more"><a class="btn light" href="https://www.gites-de-france.com/fr/occitanie/herault/gite-de-la-calade-34g062" target="_blank" rel="noopener"><span data-i18n="rev_all">Alle Bewertungen auf Gîtes de France</span> →</a></p>
     </div>
   </section>
 
@@ -638,7 +634,7 @@ section{padding-block:var(--pad)}
 
 <script>
 const T={
-en:{cat_city:"Towns",cat_taste:"Food & wine",t_mbez:"Béziers market",cat_water:"Nature",cat_art:"Art & food",cat_sport:"Sport",map_note:"Driving time by car, approximate",ph_km:"Distance",ph_dr:"By car",t_village:"in the village",t_chenaie:"Château Chênaie winery, tastings",w_orb:"Canoeing on the Orb",a_mrac:"MRAC Sérignan (contemporary art)",near:"from the door",s_bike:"Voie Verte cycle path",s_run:"Hiking and jogging",onsite2:"from the door",g_rev_h:"Reviews on Google",nav_welcome:"Welcome",nav_house:"The house",nav_garden:"Garden & pool",nav_area:"Surroundings",nav_reviews:"Reviews",nav_prac:"Good to know",nav_contact:"Contact",book_short:"Book",
+en:{cat_city:"Towns",cat_taste:"Food & wine",t_mbez:"Béziers market",cat_water:"Nature",cat_art:"Art & food",cat_sport:"Sport",map_note:"Driving time by car, approximate",ph_km:"Distance",ph_dr:"By car",t_village:"in the village",t_chenaie:"Château Chênaie winery, tastings",w_orb:"Canoeing on the Orb",a_mrac:"MRAC Sérignan (contemporary art)",near:"from the door",s_bike:"Voie Verte cycle path",s_run:"Hiking and jogging",onsite2:"from the door",rev_all:"All reviews on Gîtes de France",nav_welcome:"Welcome",nav_house:"The house",nav_garden:"Garden & pool",nav_area:"Surroundings",nav_reviews:"Reviews",nav_prac:"Good to know",nav_contact:"Contact",book_short:"Book",
 cap:"For 4 to 6 guests",lead:"A country-style stone house nestled among the vines of the AOC Faugères wine region. With a garden, a pool and views over the vineyards all the way to the sea.",hand_hero:"Bienvenue chez nous!",book_cta:"Availability & booking",
 f_guests:"guests",f_rooms:"bedrooms",f_pool:"m pool",f_rating:"guest rating",hand_intro:"Welcome to our little paradise!",intro_h:"Arrive and breathe",
 intro_p1:"I'm Sibylle. Over the last 20 years my husband and I have made a lifelong dream come true here in Caussiniojouls, a small village north of Béziers on the edge of the Haut-Languedoc nature park. Whenever we found a free moment, we worked on our land, and so a wonderful guest house has grown up next to our own home, furnished in country style with Moroccan touches.",
@@ -661,7 +657,7 @@ hand_prac:"Good to know",prac_h:"Practical info",p_arr:"Arrival & departure",p_a
 p_inc:"Included",p_inc1:"Bed linen, towels, table linen",p_inc2:"Electricity, heating, Wi-Fi",p_inc3:"Final cleaning",p_note:"Please note",p_guests:"For 4 to 6 guests (6 on request)",p_note1:"Sorry, no pets",p_note2:"Deposit €200",p_note3:"Sibylle speaks German, French and English",p_note5:"On request: two extra beds for up to 6 guests, a cot and a high chair",p_note4:"On request Sibylle cooks for you: breakfast, lunch or dinner (at extra cost)",
 hand_book:"À bientôt!",book_h:"Book your stay",book_p:"Available dates, prices and secure booking are on the Gîtes de France website.",book_price:"from €805 per week",book_cta2:"Go to Gîtes de France",gdf_label:"Approved by Gîtes de France · Ref. 34G062",
 hand_host:"Your host",host_h:"Sibylle",host_p:"Questions about the house, getting here or day trips? Write to Sibylle or give her a call, she's happy to help.",c_phone:"Phone",c_addr:"Address",c_map:"View on the map",foot:"Holiday home in Caussiniojouls, Hérault, Occitanie"},
-fr:{cat_city:"Villes",cat_taste:"Saveurs",t_mbez:"Marché de Béziers",cat_water:"Nature",cat_art:"Art et saveurs",cat_sport:"Sport",map_note:"Temps de trajet en voiture, approximatif",ph_km:"Distance",ph_dr:"En voiture",t_village:"au village",t_chenaie:"Château Chênaie, dégustation",w_orb:"Canoë sur l'Orb",a_mrac:"MRAC Sérignan (art contemporain)",near:"depuis la porte",s_bike:"Voie Verte, piste cyclable",s_run:"Randonnée et jogging",onsite2:"depuis la porte",g_rev_h:"Avis Google",nav_welcome:"Bienvenue",nav_house:"La maison",nav_garden:"Jardin & piscine",nav_area:"Alentours",nav_reviews:"Avis",nav_prac:"Infos pratiques",nav_contact:"Contact",book_short:"Réserver",
+fr:{cat_city:"Villes",cat_taste:"Saveurs",t_mbez:"Marché de Béziers",cat_water:"Nature",cat_art:"Art et saveurs",cat_sport:"Sport",map_note:"Temps de trajet en voiture, approximatif",ph_km:"Distance",ph_dr:"En voiture",t_village:"au village",t_chenaie:"Château Chênaie, dégustation",w_orb:"Canoë sur l'Orb",a_mrac:"MRAC Sérignan (art contemporain)",near:"depuis la porte",s_bike:"Voie Verte, piste cyclable",s_run:"Randonnée et jogging",onsite2:"depuis la porte",rev_all:"Tous les avis sur Gîtes de France",nav_welcome:"Bienvenue",nav_house:"La maison",nav_garden:"Jardin & piscine",nav_area:"Alentours",nav_reviews:"Avis",nav_prac:"Infos pratiques",nav_contact:"Contact",book_short:"Réserver",
 cap:"Pour 4 à 6 personnes",lead:"Une maison en pierre de style campagne, nichée entre les vignes de l'appellation AOC Faugères. Avec jardin, piscine et vue sur les vignes jusqu'à la mer.",hand_hero:"Bienvenue chez nous !",book_cta:"Disponibilités & réservation",
 f_guests:"personnes",f_rooms:"chambres",f_pool:"m de piscine",f_rating:"avis des hôtes",hand_intro:"Bienvenue dans notre petit paradis !",intro_h:"Arriver et respirer",
 intro_p1:"Je suis Sibylle. Au cours des 20 dernières années, mon mari et moi avons réalisé ici, à Caussiniojouls, le rêve de notre vie. Ce petit village se trouve au nord de Béziers, aux portes du Parc naturel régional du Haut-Languedoc. Dès que nous avions un moment de libre, nous avons travaillé sur notre terrain, et c'est ainsi qu'est née, à côté de notre maison, une merveilleuse maison d'hôtes, décorée dans un style campagne aux touches marocaines.",
