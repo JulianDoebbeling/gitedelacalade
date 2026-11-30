@@ -143,12 +143,21 @@ section>.wrap{width:100%}
 .trips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .trips span{border:1px solid var(--sage);color:var(--sage-deep);border-radius:999px;padding:6px 14px;font-size:.9rem;background:#F4F6EF}
 
-/* reviews (static, from Gîtes de France) */
+/* reviews (static cards from Gîtes de France / Google, horizontal slider) */
 .reviews{background:var(--sage);color:#fff}
 .reviews h2{color:#fff}
 .score{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
 .stars{letter-spacing:4px;color:#F3E3A2;font-size:1.2rem}
-.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}
+.rgrid{display:flex;gap:22px;margin-top:22px;padding:14px 6px 22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rgrid::-webkit-scrollbar{display:none}
+.rgrid>.rv{flex:0 0 calc((100% - 66px)/4);scroll-snap-align:start}
+.rev-nav{display:flex;align-items:center;justify-content:center;gap:18px}
+.rev-nav .sl-btn{position:static;transform:none}
+.rev-nav .dots button{background:rgba(255,255,255,.45)}
+.rev-nav .dots button[aria-current="true"]{background:#fff}
+.rev-nav[hidden]{display:none}
+.rv .src{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+.rv .rtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .rv{margin:0;background:#FBF9F3;color:#2C3128;border-radius:4px;padding:24px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 16px 30px -20px rgba(0,0,0,.5);transform:rotate(-1.2deg);transition:transform .25s ease}
 .rv:nth-child(even){transform:rotate(1deg)}
 .rv:hover{transform:rotate(0) translateY(-3px)}
@@ -157,8 +166,8 @@ section>.wrap{width:100%}
 .rv blockquote::before{content:"“";font-family:var(--display);font-size:2.6rem;line-height:0;vertical-align:-.45em;margin-right:4px;color:var(--sage);opacity:.7}
 .rv cite{font-style:normal;font-family:var(--hand);font-size:1.4rem;color:var(--lavender)}
 .rev-more{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-@media (max-width:1080px){.rgrid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:620px){.rgrid{grid-template-columns:1fr}.rv,.rv:nth-child(even){transform:none}}
+@media (max-width:1080px){.rgrid>.rv{flex-basis:calc((100% - 22px)/2)}}
+@media (max-width:620px){.rgrid>.rv{flex-basis:86%}.rv,.rv:nth-child(even){transform:none}}
 @media (prefers-reduced-motion:reduce){.rv{transition:none}}
 
 /* practical */
@@ -573,12 +582,13 @@ section{padding-block:var(--pad)}
     <div class="wrap">
       <h2 data-i18n="rev_h">Was unsere Gäste sagen</h2>
       <div class="score"><span class="stars" aria-label="5/5">★★★★★</span><span data-i18n="rev_score">5/5 aus 4 Bewertungen auf Gîtes de France</span></div>
-      <div class="rgrid">
-        <figure class="rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote data-i18n="rv1">Ein wundervoller Aufenthalt in einer traumhaften Oase der Ruhe, geschmackvoll eingerichtet und gepflegt. Wir haben uns vom ersten Moment an wie zu Hause gefühlt.</blockquote><cite>Walid · 09/2026</cite></figure>
-        <figure class="rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote data-i18n="rv2">Sibylle war eine fantastische Gastgeberin, freundlich und hilfsbereit. Das Gîte ist sauber, entspricht ganz der Beschreibung und ist ein wahres Juwel.</blockquote><cite>David · 09/2026</cite></figure>
-        <figure class="rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote data-i18n="rv3">Liebevoll eingerichtet und hervorragend ausgestattet, es fehlt an nichts. Der Blick vom Pool über die Weinberge bis zum Meer: ein Anblick, den wir jeden Tag aufs Neue genossen haben.</blockquote><cite>Regina &amp; Hartmut · 06/2026</cite></figure>
-        <figure class="rv"><span class="stars" aria-hidden="true">★★★★★</span><blockquote data-i18n="rv4">Ein Ort zum Entspannen und zum Wiederkommen. Der Garten mit Pool fühlte sich wie eine Erweiterung des Hauses an. Der Abschied fiel uns schwer.</blockquote><cite>Sape · 04/2026</cite></figure>
+      <div class="rgrid" id="rev-track" tabindex="0" aria-label="Bewertungen">
+        <figure class="rv"><div class="rtop"><span class="stars" aria-hidden="true">★★★★★</span><span class="src">Gîtes de France</span></div><blockquote data-i18n="rv1">Ein wundervoller Aufenthalt in einer traumhaften Oase der Ruhe, geschmackvoll eingerichtet und gepflegt. Wir haben uns vom ersten Moment an wie zu Hause gefühlt.</blockquote><cite>Walid · 09/2026</cite></figure>
+        <figure class="rv"><div class="rtop"><span class="stars" aria-hidden="true">★★★★★</span><span class="src">Gîtes de France</span></div><blockquote data-i18n="rv2">Sibylle war eine fantastische Gastgeberin, freundlich und hilfsbereit. Das Gîte ist sauber, entspricht ganz der Beschreibung und ist ein wahres Juwel.</blockquote><cite>David · 09/2026</cite></figure>
+        <figure class="rv"><div class="rtop"><span class="stars" aria-hidden="true">★★★★★</span><span class="src">Gîtes de France</span></div><blockquote data-i18n="rv3">Liebevoll eingerichtet und hervorragend ausgestattet, es fehlt an nichts. Der Blick vom Pool über die Weinberge bis zum Meer: ein Anblick, den wir jeden Tag aufs Neue genossen haben.</blockquote><cite>Regina &amp; Hartmut · 06/2026</cite></figure>
+        <figure class="rv"><div class="rtop"><span class="stars" aria-hidden="true">★★★★★</span><span class="src">Gîtes de France</span></div><blockquote data-i18n="rv4">Ein Ort zum Entspannen und zum Wiederkommen. Der Garten mit Pool fühlte sich wie eine Erweiterung des Hauses an. Der Abschied fiel uns schwer.</blockquote><cite>Sape · 04/2026</cite></figure>
       </div>
+      <div class="rev-nav" id="rev-nav" hidden><button type="button" class="sl-btn prev" aria-label="Zurück">←</button><div class="dots"></div><button type="button" class="sl-btn next" aria-label="Weiter">→</button></div>
       <p class="rev-more"><a class="btn light" href="https://www.gites-de-france.com/fr/occitanie/herault/gite-de-la-calade-34g062" target="_blank" rel="noopener"><span data-i18n="rev_all">Alle Bewertungen auf Gîtes de France</span> →</a><a class="btn light" href="https://maps.app.goo.gl/nPZTkfhxJotBXxeQ9" target="_blank" rel="noopener"><span data-i18n="rev_google">Bewertungen auf Google</span> →</a></p>
     </div>
   </section>
@@ -749,6 +759,21 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 }));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 document.addEventListener('click',e=>{if(mn.classList.contains('open')&&!mn.contains(e.target)&&!mb.contains(e.target))setMenu(false)});
+
+/* reviews slider */
+(()=>{const t=document.getElementById("rev-track"),nav=document.getElementById("rev-nav");if(!t||!nav)return;
+const cards=[...t.children],dots=nav.querySelector(".dots");
+const step=()=>cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:t.clientWidth;
+const pages=()=>Math.max(1,Math.ceil((t.scrollWidth-t.clientWidth)/step()-0.01)+1);
+const go=i=>t.scrollTo({left:i*step(),behavior:"smooth"});
+function build(){const n=pages();nav.hidden=n<2;dots.innerHTML="";
+for(let i=0;i<n;i++){const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",(i+1)+" / "+n);b.onclick=()=>go(i);dots.appendChild(b)}mark()}
+function cur(){return t.scrollLeft+t.clientWidth>=t.scrollWidth-4?pages()-1:Math.round(t.scrollLeft/step())}
+function mark(){const c=cur();[...dots.children].forEach((b,i)=>b.setAttribute("aria-current",i===c?"true":"false"))}
+nav.querySelector(".prev").onclick=()=>go(Math.max(0,cur()-1));
+nav.querySelector(".next").onclick=()=>{const c=cur();go(c>=pages()-1?0:c+1)};
+t.addEventListener("scroll",()=>requestAnimationFrame(mark),{passive:true});
+addEventListener("resize",build);build();})();
 </script>
 
 </body>
