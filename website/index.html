@@ -360,6 +360,13 @@ section{padding-block:var(--pad)}
 .room-img>img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block;aspect-ratio:auto!important}
 @media (min-width:821px){#willkommen .welcome-img{max-height:780px}}
 .room{grid-template-rows:minmax(0,1fr)}
+/* desktop: house photo frame follows the photo's own shape, so portrait photos are not cropped */
+@media (min-width:821px){
+  .room{grid-template-columns:auto minmax(0,1fr)}
+  .room .room-img{height:100%;aspect-ratio:4/3}
+  .room .room-img.p{aspect-ratio:3/4}
+  .room .room-txt{max-width:60ch}
+}
 @media (max-width:820px){.room{grid-template-rows:minmax(0,1fr) auto}}
 @media (max-width:820px){#willkommen .welcome-img{min-height:140px}.room-img{min-height:140px}}
 @media (max-height:520px){#willkommen .welcome-img{height:70vh;align-self:auto}.fit{overflow:visible}}
@@ -449,6 +456,149 @@ section{padding-block:var(--pad)}
 @media (max-width:900px) and (min-height:800px){#umgebung .places li{padding:9px 4px}#umgebung .surround{gap:16px}}
 @media (max-width:900px) and (max-height:700px){#umgebung .surround{grid-template-rows:minmax(170px,calc(100vw * .66)) auto}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VacationRental",
+  "@id": "https://www.gite-de-la-calade.example/#gite",
+  "name": "Gîte de la Calade",
+  "url": "https://www.gite-de-la-calade.example/",
+  "description": "Country-style stone holiday home for 4 to 6 guests with a pool, garden and views over the vineyards to the Mediterranean, in Caussiniojouls in the AOC Faugères wine region, Hérault, southern France.",
+  "identifier": "Gîtes de France 34G062",
+  "image": [
+    "https://www.gite-de-la-calade.example/img/hero.jpg",
+    "https://www.gite-de-la-calade.example/img/haus.jpg",
+    "https://www.gite-de-la-calade.example/img/pool2.jpg",
+    "https://www.gite-de-la-calade.example/img/wohnen.jpg",
+    "https://www.gite-de-la-calade.example/img/kueche.jpg",
+    "https://www.gite-de-la-calade.example/img/essen.jpg",
+    "https://www.gite-de-la-calade.example/img/zimmer1.jpg",
+    "https://www.gite-de-la-calade.example/img/zimmer2.jpg",
+    "https://www.gite-de-la-calade.example/img/bad.jpg",
+    "https://www.gite-de-la-calade.example/img/terrasse.jpg",
+    "https://www.gite-de-la-calade.example/img/g-schaukel.jpg"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1 Rue de la Calade",
+    "postalCode": "34600",
+    "addressLocality": "Caussiniojouls",
+    "addressRegion": "Occitanie",
+    "addressCountry": "FR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 43.5506,
+    "longitude": 3.1538
+  },
+  "telephone": "+33627573748",
+  "email": "sibyllenotz@gmail.com",
+  "knowsLanguage": [
+    "de",
+    "fr",
+    "en"
+  ],
+  "checkinTime": "16:00",
+  "checkoutTime": "10:00",
+  "petsAllowed": false,
+  "priceRange": "from €805 per week",
+  "sameAs": [
+    "https://www.gites-de-france.com/fr/occitanie/herault/gite-de-la-calade-34g062",
+    "https://www.instagram.com/gite_de_la_calade/"
+  ],
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Outdoor pool 10 × 5 m, depth 1–2.5 m",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Private garden corner under a linden tree",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Covered pavilion with large table and barbecue",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Sea view from terrace and pool",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Wi-Fi",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Private parking",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Bed linen and towels included",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Final cleaning included",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Cot and high chair on request",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Meals cooked by the host on request (extra cost)",
+      "value": true
+    }
+  ],
+  "containsPlace": {
+    "@type": "Accommodation",
+    "additionalType": "EntirePlace",
+    "floorSize": {
+      "@type": "QuantitativeValue",
+      "value": 88,
+      "unitCode": "MTK"
+    },
+    "numberOfBedrooms": 2,
+    "numberOfBathroomsTotal": 1,
+    "occupancy": {
+      "@type": "QuantitativeValue",
+      "minValue": 1,
+      "maxValue": 6
+    },
+    "bed": [
+      {
+        "@type": "BedDetails",
+        "numberOfBeds": 1,
+        "typeOfBed": "Double bed 160 × 200 cm"
+      },
+      {
+        "@type": "BedDetails",
+        "numberOfBeds": 1,
+        "typeOfBed": "Four-poster bed 180 × 200 cm"
+      },
+      {
+        "@type": "BedDetails",
+        "numberOfBeds": 2,
+        "typeOfBed": "Extra bed (on request)"
+      }
+    ]
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 5,
+    "bestRating": 5,
+    "reviewCount": 4
+  }
+}
+</script>
 </head>
 <body>
 
@@ -511,12 +661,12 @@ section{padding-block:var(--pad)}
       <div class="slides house-sl">
         <div class="track rooms" tabindex="0" aria-roledescription="Bildergalerie">
           <article class="room"><div class="room-img"><img src="img/wohnen.jpg" alt="Wohnzimmer mit Steinwand und Sofas" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="ground">Erdgeschoss</span><h3 data-i18n="r_living">Wohnzimmer</h3><p data-i18n="r_living_p">Gemütliche Sofas vor der alten Steinwand, dazu ein Beamer mit Filmen für die Abende.</p></div></article>
-          <article class="room"><div class="room-img"><img src="img/kueche.jpg" alt="Grüne Küche mit Blumentapete" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="ground">Erdgeschoss</span><h3 data-i18n="r_kitchen">Küche</h3><p data-i18n="r_kitchen_p">Offene Küche mit Backofen, zwei Kochplatten, Wasserkocher, Toaster und italienischer Kaffeekanne.</p></div></article>
-          <article class="room"><div class="room-img"><img src="img/essen.jpg" alt="Essecke mit Holztisch und offener Tür zum Innenhof" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="ground">Erdgeschoss</span><h3 data-i18n="r_dining">Essecke</h3><p data-i18n="r_dining_p">Gleich neben der Küche lädt eine gemütliche Sitzecke mit Holztisch für vier zum Essen ein.</p></div></article>
-          <article class="room"><div class="room-img"><img src="img/bad.jpg" alt="Duschbad in warmen Gelbtönen" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="ground">Erdgeschoss</span><h3 data-i18n="r_bath">Duschbad</h3><p data-i18n="r_bath_p">Bad mit offener Dusche, Waschbecken und WC.</p></div></article>
-          <article class="room"><div class="room-img"><img src="img/treppe-innen.jpg" alt="Steintreppe vom Eingang ins Obergeschoss" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="upper">Obergeschoss</span><h3 data-i18n="r_stairs">Treppe</h3><p data-i18n="r_stairs_p">Eine steile Steintreppe führt vom Eingang hinauf zu den Schlafzimmern.</p></div></article>
+          <article class="room"><div class="room-img p"><img src="img/kueche.jpg" alt="Grüne Küche mit Blumentapete" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="ground">Erdgeschoss</span><h3 data-i18n="r_kitchen">Küche</h3><p data-i18n="r_kitchen_p">Offene Küche mit Backofen, zwei Kochplatten, Wasserkocher, Toaster und italienischer Kaffeekanne.</p></div></article>
+          <article class="room"><div class="room-img p"><img src="img/essen.jpg" alt="Essecke mit Holztisch und offener Tür zum Innenhof" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="ground">Erdgeschoss</span><h3 data-i18n="r_dining">Essecke</h3><p data-i18n="r_dining_p">Gleich neben der Küche lädt eine gemütliche Sitzecke mit Holztisch für vier zum Essen ein.</p></div></article>
+          <article class="room"><div class="room-img p"><img src="img/bad.jpg" alt="Duschbad in warmen Gelbtönen" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="ground">Erdgeschoss</span><h3 data-i18n="r_bath">Duschbad</h3><p data-i18n="r_bath_p">Bad mit offener Dusche, Waschbecken und WC.</p></div></article>
+          <article class="room"><div class="room-img p"><img src="img/treppe-innen.jpg" alt="Steintreppe vom Eingang ins Obergeschoss" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="upper">Obergeschoss</span><h3 data-i18n="r_stairs">Treppe</h3><p data-i18n="r_stairs_p">Eine steile Steintreppe führt vom Eingang hinauf zu den Schlafzimmern.</p></div></article>
           <article class="room"><div class="room-img"><img src="img/zimmer1.jpg" alt="Schlafzimmer mit geschnitztem Kopfteil" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="upper">Obergeschoss</span><h3 data-i18n="r_room1">Schlafzimmer 1</h3><p data-i18n="r_room1_p">20 m², Doppelbett 160 × 200 cm, mit geschnitztem Kopfteil und gemütlicher Leseecke.</p></div></article>
-          <article class="room"><div class="room-img"><img src="img/zimmer2.jpg" alt="Schlafzimmer mit Himmelbett" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="upper">Obergeschoss</span><h3 data-i18n="r_room2">Schlafzimmer 2</h3><p data-i18n="r_room2_p">20 m², Himmelbett 180 × 200 cm und ein bequemer Sessel zum Schmökern.</p></div></article>
+          <article class="room"><div class="room-img p"><img src="img/zimmer2.jpg" alt="Schlafzimmer mit Himmelbett" loading="lazy"></div><div class="room-txt"><span class="floorline" data-i18n="upper">Obergeschoss</span><h3 data-i18n="r_room2">Schlafzimmer 2</h3><p data-i18n="r_room2_p">20 m², Himmelbett 180 × 200 cm und ein bequemer Sessel zum Schmökern.</p></div></article>
         </div>
         <div class="sl-nav"><button type="button" class="sl-btn prev" aria-label="Vorheriges Bild">←</button><div class="dots"></div><button type="button" class="sl-btn next" aria-label="Nächstes Bild">→</button></div>
       </div>
@@ -659,15 +809,15 @@ hand_book:"À bientôt!",book_h:"Book your stay",book_p:"Available dates, prices
 hand_host:"Your host",host_h:"Sibylle",host_p:"Questions about the house, getting here or day trips? Write to Sibylle or give her a call, she's happy to help.",c_phone:"Phone",c_addr:"Address",c_map:"View on the map",foot:"Holiday home in Caussiniojouls, Hérault, Occitanie"},
 fr:{cat_city:"Villes",cat_taste:"Saveurs",t_mbez:"Marché de Béziers",cat_water:"Nature",cat_art:"Art et saveurs",cat_sport:"Sport",map_note:"Temps de trajet en voiture, approximatif",ph_km:"Distance",ph_dr:"En voiture",t_village:"au village",t_chenaie:"Château Chênaie, dégustation",w_orb:"Canoë sur l'Orb",a_mrac:"MRAC Sérignan (art contemporain)",near:"depuis la porte",s_bike:"Voie Verte, piste cyclable",s_run:"Randonnée et jogging",onsite2:"depuis la porte",rev_all:"Tous les avis sur Gîtes de France",rev_google:"Avis Google",nav_welcome:"Bienvenue",nav_house:"La maison",nav_garden:"Jardin & piscine",nav_area:"Alentours",nav_reviews:"Avis",nav_prac:"Infos pratiques",nav_contact:"Contact",book_short:"Réserver",
 cap:"Pour 4 à 6 personnes",lead:"Une maison en pierre de style campagne, nichée entre les vignes de l'appellation AOC Faugères. Avec jardin, piscine et vue sur les vignes jusqu'à la mer.",hand_hero:"Bienvenue chez nous !",book_cta:"Disponibilités & réservation",
-f_guests:"personnes",f_rooms:"chambres",f_pool:"m de piscine",f_rating:"avis des hôtes",hand_intro:"Bienvenue dans notre petit paradis !",intro_h:"Arriver et respirer",
-intro_p1:"Je suis Sibylle. Au cours des 20 dernières années, mon mari et moi avons réalisé ici, à Caussiniojouls, le rêve de notre vie. Ce petit village se trouve au nord de Béziers, aux portes du Parc naturel régional du Haut-Languedoc. Dès que nous avions un moment de libre, nous avons travaillé sur notre terrain, et c'est ainsi qu'est née, à côté de notre maison, une merveilleuse maison d'hôtes, décorée dans un style campagne aux touches marocaines.",
-intro_p2:"Nous serons heureux de vous accueillir, que ce soit pour des vacances sportives, culturelles ou simplement pour vous détendre. Nous vous donnerons volontiers nos bonnes adresses.",
+f_guests:"personnes",f_rooms:"chambres",f_pool:"m de piscine",f_rating:"avis des hôtes",hand_intro:"Bienvenue dans notre petit paradis !",intro_h:"Arriver et prendre le temps de souffler",
+intro_p1:"Je m’appelle Sibylle. Au cours des vingt dernières années, mon mari et moi avons réalisé ici, à Caussiniojouls, le rêve de toute une vie. Ce petit village est situé au nord de Béziers, à la limite du Parc naturel régional du Haut-Languedoc. Chaque fois que nous avions un peu de temps libre, nous travaillions à l’aménagement de notre propriété. C’est ainsi qu’à côté de notre maison principale, nous avons créé une magnifique maison d’hôtes, aménagée dans un style maison de campagne, agrémenté de touches marocaines.",
+intro_p2:"Nous sommes ravis de vous accueillir chez nous, que ce soit pour des vacances sportives, des séjours culturels ou tout simplement pour vous détendre et vous ressourcer…",
 hand_house:"88 m² pour se sentir bien",house_h:"La maison",house_p:"Au rez-de-chaussée, le séjour, la cuisine et la salle d'eau ; à l'étage, deux grandes chambres sous les poutres.",
 ground:"Rez-de-chaussée",upper:"Étage",extras:"Sur demande",r_living:"Séjour",r_living_p:"Canapés confortables devant le vieux mur en pierre et un vidéoprojecteur avec des films pour les soirées.",
 r_kitchen:"Cuisine",r_dining:"Coin repas",r_dining_p:"Juste à côté de la cuisine, un coin repas chaleureux avec une table en bois pour quatre vous invite à passer à table.",r_stairs:"Escalier",r_stairs_p:"Un escalier en pierre raide mène de l'entrée aux chambres.",r_kitchen_p:"Cuisine ouverte avec four, deux plaques, bouilloire, grille-pain et cafetière italienne.",r_bath:"Salle d'eau",r_bath_p:"Salle d'eau avec douche à l'italienne, lavabo et WC.",
 r_room1:"Chambre 1",r_room1_p:"20 m², lit 160 × 200 cm, tête de lit sculptée et coin lecture douillet.",r_room2:"Chambre 2",r_room2_p:"20 m², lit à baldaquin 180 × 200 cm et un fauteuil confortable pour bouquiner.",
 r_extra:"Pour les familles",r_extra_p:"Deux lits d'appoint pour accueillir jusqu'à 6 personnes, un lit parapluie et une chaise haute.",
-hand_garden:"Dehors, le deuxième salon",garden_h:"Jardin & piscine",garden_p:"Devant la maison d'hôtes, nos hôtes disposent d'un coin ombragé sous le tilleul, rien que pour eux. Une table ronde et des chaises invitent à se retrouver, et la balancelle sous le grand noisetier est idéale pour se détendre. La grande table du pavillon sur la terrasse, avec barbecue, ainsi que la piscine et son salon de jardin sont en libre accès. Depuis la terrasse et la piscine, la vue porte jusqu'à la Méditerranée.",hand_cook:"Bon appétit !",cook_h:"Sibylle cuisine pour vous sur demande",cook_p:"Petit-déjeuner, déjeuner ou dîner : Sibylle aime cuisiner pour ses hôtes. Sur demande et avec supplément.",
+hand_garden:"un salon à ciel ouvert",garden_h:"Jardin & piscine",garden_p:"Devant la maison d’hôtes, nos visiteurs profitent d’un agréable espace ombragé, installé sous le tilleul et réservé à leur usage. Une jolie table ronde et quelques chaises invitent à partager un moment convivial, tandis que la balancelle, nichée sous le grand noisetier, est une véritable invitation à la détente. Sur la terrasse, la grande table du pavillon et son barbecue sont également à votre disposition pour savourer de bons moments en plein air. Vous pourrez profiter librement de la piscine et de son confortable salon de jardin, propices au farniente et aux plaisirs des belles journées ensoleillées. Depuis la terrasse comme depuis la piscine, laissez-vous séduire par une vue qui s’étend jusqu’à la Méditerranée.",hand_cook:"Bon appétit !",cook_h:"Sibylle cuisine pour vous sur demande",cook_p:"Petit-déjeuner, déjeuner ou dîner : Sibylle aime cuisiner pour ses hôtes. Sur demande et avec supplément.",
 pn_size:"piscine",pn_depth:"profondeur",pn_sea:"jusqu'à la Méditerranée",hand_area:"En pleine nature",area_h:"Les alentours",
 area_p:"Entre vignes, rivières et mer : villes, plages et musées sont à quelques kilomètres, et les sentiers partent de la porte.",
 onsite:"sur place",d_hike:"Sentiers de randonnée et GR",d_food:"Restaurant et vignoble",d_forest:"Forêt",d_shop:"Commerces, tennis",d_ride:"Équitation, médecin",d_town:"Gare de Bédarieux, cinéma, musées",d_beach:"Plages de la Méditerranée",d_air:"Aéroport Béziers Cap d'Agde",
