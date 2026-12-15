@@ -1,0 +1,10 @@
+// Cloudflare Workers config: serves the static site in ./website.
+// In Cloudflare: build command empty, deploy command "npx wrangler deploy".
+// "name" must match the Worker's name in the Cloudflare dashboard.
+{
+  "name": "gitedelacalade",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./website"
+  }
+}
